@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilangan Prima &amp; Faktorisasi Prima — Matematika Kelas 6 SD</title>
+<style>
+:root{
+  --purple:#6c5ce7; --purple2:#a29bfe; --purpleD:#5a4bd1;
+  --pink:#fd79a8; --blue:#0984e3; --green:#00b894; --greenD:#00a383;
+  --yellow:#fdcb6e; --orange:#e17055; --red:#d63031;
+  --ink:#2d3142; --muted:#6b7280;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Segoe UI','Trebuchet MS',Arial,sans-serif;
+  color:var(--ink);
+  background:#f4f6fb;
+  background-image:radial-gradient(#dfe3f0 2px, transparent 2px);
+  background-size:26px 26px;
+  overflow:hidden;
+}
+h1,h2,h3,.btn,.chip,.ncard,.tnode{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue','Segoe UI',sans-serif}
+#app{height:100dvh;display:flex;flex-direction:column}
+
+/* ===== Header ===== */
+header.top{position:relative;z-index:5;display:flex;align-items:center;gap:12px;padding:10px clamp(10px,3vw,22px) 12px;background:rgba(255,255,255,.8);backdrop-filter:blur(6px)}
+.brand{font-weight:800;color:var(--purple);font-size:clamp(.85rem,2.5vw,1.05rem);white-space:nowrap}
+.counter{margin-left:auto;font-weight:700;background:#fff;border:2px solid #e3e6f2;border-radius:999px;padding:4px 14px;font-size:.9rem;white-space:nowrap}
+.pbar{position:absolute;left:0;bottom:0;width:100%;height:6px;background:#e7e9f4}
+#pfill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .35s}
+
+/* ===== Slides ===== */
+main{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;display:none;padding:clamp(12px,3vw,30px);-webkit-overflow-scrolling:touch}
+.slide.active{display:flex;flex-direction:column;animation:slideIn .45s ease both}
+.wrap{width:100%;max-width:1060px;margin:auto}
+@keyframes slideIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+h2.stitle{text-align:center;font-size:clamp(1.45rem,3.8vw,2.3rem);margin:6px 0 6px;color:var(--purple)}
+.subtitle{text-align:center;color:var(--muted);font-weight:600;margin-bottom:18px;font-size:clamp(.95rem,2.4vw,1.1rem)}
+.kicker{display:block;text-align:center;font-weight:800;letter-spacing:2px;color:var(--pink);font-size:clamp(.72rem,2vw,.9rem);margin-top:8px}
+
+/* ===== Buttons & chips ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-weight:800;font-size:clamp(.95rem,2.4vw,1.05rem);padding:12px 22px;border-radius:999px;background:var(--purple);color:#fff;box-shadow:0 5px 0 var(--purpleD);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--purpleD)}
+.btn.ghost{background:#fff;color:var(--purple);border:3px solid var(--purple);box-shadow:0 5px 0 rgba(108,92,231,.25)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--greenD)}
+.btn.green:active{box-shadow:0 2px 0 var(--greenD)}
+.btn.orange{background:var(--orange);box-shadow:0 5px 0 #c8563a}
+.btn.orange:active{box-shadow:0 2px 0 #c8563a}
+.btn.small{padding:8px 14px;font-size:.9rem}
+.btn.big{font-size:clamp(1.1rem,3vw,1.3rem);padding:16px 34px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.chip{padding:8px 16px;border-radius:12px;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;font-size:1rem;cursor:pointer;transition:.15s}
+.chip:hover{background:#efeaff}
+.chip.on{background:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purpleD)}
+
+/* ===== Generic card ===== */
+.card{background:#fff;border-radius:var(--radius);padding:clamp(14px,3vw,22px);box-shadow:0 8px 24px rgba(80,90,140,.10)}
+.defbox{background:linear-gradient(135deg,#efeaff,#e3f4ff);border:3px dashed var(--purple);border-radius:var(--radius);padding:clamp(16px,3vw,26px);font-size:clamp(1.02rem,2.8vw,1.3rem);line-height:1.7;margin:14px auto 18px;max-width:860px;text-align:center}
+.teaser{max-width:780px;margin:16px auto;text-align:center;background:#fff8e6;border:2px dashed var(--yellow);border-radius:16px;padding:12px 16px;font-weight:600;font-size:clamp(.95rem,2.4vw,1.08rem)}
+.note{max-width:780px;margin:14px auto;text-align:center;background:#e8f8f2;border:2px dashed var(--green);border-radius:16px;padding:12px 16px;font-weight:600;font-size:clamp(.95rem,2.4vw,1.05rem)}
+.fb{font-weight:700;min-height:1.5em;margin-top:6px}
+.fb.good{color:var(--greenD)} .fb.bad{color:var(--red)} .fb.info{color:var(--blue)}
+
+/* ===== Cover & thanks ===== */
+.s-cover .wrap,.s-thanks .wrap{text-align:center;position:relative;padding:clamp(20px,4vw,40px) 8px}
+.cover h1{font-size:clamp(2.1rem,7vw,4rem);line-height:1.18;margin:16px 0 12px}
+.grad{background:linear-gradient(90deg,#6c5ce7,#fd79a8,#ff922b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .badge{display:inline-block;background:#fff;border:2px solid var(--purple);color:var(--purple);padding:8px 20px;border-radius:999px;font-weight:800;letter-spacing:1px;font-size:clamp(.8rem,2.4vw,1rem)}
+.cover .sub,.thanks .sub{font-weight:700;color:#64748b;font-size:clamp(1rem,2.8vw,1.3rem);margin-bottom:24px}
+.cover .hint{margin-top:18px;color:var(--muted);font-weight:600;font-size:.95rem}
+.bubble{position:absolute;top:var(--t,6%);left:var(--x,8%);font-weight:800;color:var(--purple2);opacity:.45;font-size:var(--fs,2.2rem);animation:floaty var(--s,4.5s) ease-in-out infinite;animation-delay:var(--d,0s);user-select:none;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.bigemoji{font-size:clamp(3rem,10vw,5rem);margin-bottom:8px}
+
+/* ===== Apersepsi flip cards ===== */
+.story{max-width:840px;margin:0 auto 18px;text-align:center;font-size:clamp(1rem,2.6vw,1.2rem);line-height:1.75}
+.fgrid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.fcard{position:relative;width:clamp(120px,26vw,168px);height:clamp(128px,27vw,178px);cursor:pointer;background:none;border:none;padding:0}
+.fcard .inner{display:block;position:relative;width:100%;height:100%}
+.fcard .face{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;font-weight:800;transition:opacity .35s,transform .35s}
+.fcard .front{background:linear-gradient(145deg,var(--purple),var(--purple2));color:#fff;font-size:clamp(2rem,6vw,2.8rem);box-shadow:0 8px 0 var(--purpleD)}
+.fcard .front small{font-size:.8rem;display:block;text-align:center;font-weight:700;opacity:.85}
+.fcard .back{background:#fff;border:3px solid var(--purple);opacity:0;transform:scale(.85);pointer-events:none;font-size:clamp(.9rem,2.4vw,1.05rem);padding:10px;text-align:center;line-height:1.5;box-shadow:0 8px 0 rgba(90,75,209,.2)}
+.fcard.flip .front{opacity:0;transform:scale(.85)}
+.fcard.flip .back{opacity:1;transform:scale(1)}
+
+/* ===== Tujuan ===== */
+.objlist{display:flex;flex-direction:column;gap:12px;max-width:780px;margin:0 auto}
+.obj{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(80,90,140,.10);font-size:clamp(1rem,2.5vw,1.12rem);line-height:1.6}
+.obj .oicon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:#efeaff}
+
+/* ===== Definisi contoh ===== */
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.ex{text-align:center;padding:16px 12px;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(80,90,140,.10)}
+.exnum{font-size:2.4rem;font-weight:800;color:var(--purple)}
+.ex p{font-size:.95rem;line-height:1.5;margin:6px 0 10px;color:#4b5163}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.82rem}
+.tag.ok{background:#d9f7ea;color:#008b6e}
+.tag.no{background:#ffe3e3;color:#c0392b}
+.primrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:18px 0 8px}
+.primrow .plabel{font-weight:800;color:var(--muted)}
+.pcard{width:52px;height:52px;border-radius:14px;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;box-shadow:0 4px 0 var(--purpleD)}
+
+/* ===== Game kartu 1-50 ===== */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(52px,13vw,84px),1fr));gap:8px;max-width:920px;margin:14px auto}
+.ncard{aspect-ratio:1/1;display:grid;place-items:center;font-weight:800;font-size:clamp(1rem,2.8vw,1.45rem);background:#fff;border:none;border-radius:14px;box-shadow:0 4px 0 rgba(45,49,66,.14);cursor:pointer;transition:.15s;user-select:none}
+.ncard:hover{transform:translateY(-3px)}
+.ncard.sel{background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purpleD)}
+.ncard.ok{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--greenD)}
+.ncard.nope{background:var(--red);color:#fff;animation:shake .5s}
+.ncard.miss{background:#fff3bf;outline:3px dashed var(--orange);color:#a86408}
+.numgrid.key .ncard.prime{background:#ffe066;color:#7a5200;box-shadow:0 4px 0 #fab005}
+.numgrid.key .ncard:not(.prime){opacity:.3}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:8px auto 0;font-weight:700;font-size:.92rem;max-width:700px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dotc{width:16px;height:16px;border-radius:6px;display:inline-block}
+.gstatus{text-align:center;font-weight:800;color:var(--blue);margin-top:10px;min-height:1.4em}
+
+/* ===== Faktor prima ===== */
+.fpline{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.fs{padding:8px 14px;border-radius:12px;background:#eef1fb;border:2px solid #d6daea;font-weight:800;font-size:1.1rem}
+.fs.p{background:#d9f7ea;border-color:var(--green);color:#00795d}
+.fs.p::after{content:' ⭐'}
+.fpres{text-align:center;font-size:clamp(1.05rem,2.8vw,1.3rem);font-weight:700;line-height:1.6}
+
+/* ===== Pohon faktor ===== */
+.steps{list-style:none;max-width:680px;margin:0 auto 16px;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 4px 14px rgba(80,90,140,.08);font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.55}
+.steps .snum{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:800}
+.treebox{position:relative;width:100%;max-width:860px;margin:12px auto;border:3px dashed #c9cfE4;border-radius:20px;background:#fff;transition:height .4s;min-height:140px}
+.treelines{position:absolute;inset:0;width:100%;height:100%}
+.tline{stroke:#b9c2dd;stroke-width:4;stroke-linecap:round}
+.tnode{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-weight:800;cursor:pointer;transition:left .5s cubic-bezier(.4,1.3,.6,1),top .5s cubic-bezier(.4,1.3,.6,1),background .3s;border:4px solid;z-index:2;background:#fff}
+.tnode.t-com{background:#e3f0ff;border-color:var(--blue);color:#0b6ab0}
+.tnode.t-split{background:#cfe3ff}
+.tnode.t-pri{background:var(--green);border-color:var(--greenD);color:#fff}
+.tnode.t-root{background:var(--purple);border-color:var(--purpleD);color:#fff}
+.tnode.t-active{background:#fff3bf;border-color:var(--orange);box-shadow:0 0 0 6px rgba(253,203,110,.55)}
+.treebox.done .t-pri{animation:pulse .6s ease 2}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.demores{text-align:center;margin:10px 0 4px}
+.dr-chip{display:inline-block;background:#f0fbf6;border:3px solid var(--green);color:#00795d;padding:10px 20px;border-radius:999px;font-weight:800;font-size:clamp(1rem,2.8vw,1.3rem);margin:6px;animation:pop .4s both}
+.dr-chip.alt{border-color:var(--purple);color:var(--purple);background:#f3efff;animation-delay:.15s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.democap{text-align:center;color:var(--muted);font-weight:600;margin:8px auto 0;max-width:640px;font-size:clamp(.9rem,2.2vw,1rem)}
+.teditor{max-width:640px;margin:14px auto;background:#fff8e6;border:3px solid var(--yellow);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.teditor .tinfo{font-size:1.05rem}
+.teditor .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.teditor input{width:84px;font-size:1.25rem;font-weight:800;text-align:center;padding:9px 6px;border:3px solid var(--purple);border-radius:12px}
+.tx{font-weight:800;font-size:1.4rem}
+.tprev{font-weight:800;color:var(--blue);min-width:120px}
+.rolebox{max-width:780px;margin:0 auto 14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rolebox .rb{background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 4px 14px rgba(80,90,140,.08);font-size:clamp(.9rem,2.3vw,1rem);font-weight:600}
+.tutorbox{max-width:860px;margin:0 auto 12px;display:flex;flex-direction:column;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(80,90,140,.10)}
+.tutorbox .tlabel{font-weight:800;color:var(--pink)}
+.numinput{width:110px;font-size:1.15rem;font-weight:800;text-align:center;padding:8px;border:3px solid var(--purple);border-radius:12px}
+.treestatus{text-align:center;font-weight:800;color:var(--blue);margin:10px auto;min-height:1.5em;max-width:700px}
+.leavesrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:4px 0 10px}
+.leavesrow .lc{background:var(--green);color:#fff;border-radius:10px;padding:6px 12px;font-weight:800}
+.leavesrow .llabel{font-weight:800;color:var(--muted)}
+.forms{max-width:760px;margin:14px auto}
+.locknote{background:#f1f2f8;border:2px dashed #b9c0d8;border-radius:16px;padding:16px;text-align:center;font-weight:700;color:var(--muted);font-size:1.02rem}
+.frow{display:flex;flex-direction:column;gap:8px;background:#f8f9ff;border:2px solid #e6e9f8;border-radius:16px;padding:14px;margin-bottom:12px}
+.frow label{font-weight:800;font-size:1.02rem}
+.fin{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.finput{flex:1 1 210px;min-width:170px;font-size:1.15rem;padding:10px 14px;border:3px solid #dfe3f2;border-radius:14px;font-weight:700;font-family:inherit;text-align:center}
+.finput:focus{border-color:var(--purple);outline:none}
+.hbtns{display:flex;gap:6px;flex-wrap:wrap}
+.kb{width:40px;height:40px;border-radius:10px;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;font-size:1.1rem;cursor:pointer}
+.kb:active{background:var(--purple);color:#fff}
+.ansline{font-weight:800;color:var(--greenD);text-align:center;min-height:1.4em;font-size:1.05rem}
+
+/* ===== Exit ticket kado ===== */
+.giftrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.gift{--gc:#fd79a8;width:clamp(86px,17vw,122px);border:none;background:#fff;border-radius:16px;box-shadow:0 6px 0 rgba(45,49,66,.14);cursor:pointer;padding:18px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;transition:transform .15s}
+.gift::before{content:'';position:absolute;top:0;left:0;right:0;height:12px;border-radius:16px 16px 0 0;background:var(--gc)}
+.gift:hover{transform:translateY(-5px)}
+.gift .gemoji{font-size:clamp(2rem,5.5vw,2.9rem)}
+.gift .glabel{font-weight:800}
+.gift .gbadge{position:absolute;top:-10px;right:-8px;font-size:1.3rem}
+.gift.solved{background:#e6fbf3;outline:3px solid var(--green)}
+.gift.tried{opacity:.55}
+.gift.active{outline:3px solid var(--orange)}
+.giftq{max-width:660px;margin:0 auto;width:100%;text-align:center;border:3px solid var(--pink);background:#fff5f9}
+.giftq h3{font-size:1.2rem;margin-bottom:8px;color:var(--pink)}
+.giftq .gq{font-size:clamp(1.05rem,2.8vw,1.3rem);font-weight:700;margin-bottom:12px}
+.giftq .fin{justify-content:center}
+.shake{animation:shake .5s}
+@keyframes shake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+/* ===== Kesimpulan ===== */
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:960px;margin:0 auto}
+.sum{text-align:left;background:#fff;border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(80,90,140,.10)}
+.sum .semoji{font-size:2rem}
+.sum h3{color:var(--purple);margin:8px 0 6px;font-size:1.08rem}
+.sum p{font-size:.96rem;line-height:1.6;color:#4b5163}
+
+/* ===== Refleksi ===== */
+.moodrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.mood{width:clamp(64px,15vw,84px);height:clamp(64px,15vw,84px);border-radius:50%;border:3px solid #dfe3f2;background:#fff;font-size:clamp(1.8rem,5vw,2.4rem);cursor:pointer;transition:.15s}
+.mood:hover{transform:scale(1.1)}
+.mood.on{border-color:var(--purple);background:#efeaff;box-shadow:0 0 0 6px rgba(162,155,254,.3)}
+.moodmsg{text-align:center;font-weight:700;color:var(--blue);min-height:1.6em;margin-bottom:16px}
+.checklist{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto 16px}
+.checklist label{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 4px 12px rgba(80,90,140,.08);font-weight:600;cursor:pointer;font-size:clamp(.92rem,2.3vw,1rem)}
+.checklist input{width:20px;height:20px;accent-color:var(--purple)}
+.refltext{width:100%;max-width:560px;display:block;margin:0 auto 16px;min-height:90px;border:3px solid #dfe3f2;border-radius:14px;padding:12px;font-family:inherit;font-size:1rem;resize:vertical}
+.refltext:focus{border-color:var(--purple);outline:none}
+
+/* ===== Footer nav ===== */
+footer.nav{display:flex;align-items:center;gap:10px;padding:10px clamp(10px,3vw,22px);background:rgba(255,255,255,.85);backdrop-filter:blur(6px);position:relative;z-index:5}
+#dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:#d5d9ea;cursor:pointer;padding:0;transition:.2s}
+.dot.on{background:var(--purple);transform:scale(1.35)}
+footer .btn.small{white-space:nowrap}
+
+/* ===== Toast & confetti ===== */
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:#2d3142;color:#fff;padding:11px 20px;border-radius:14px;opacity:0;transition:.3s;z-index:200;font-weight:700;max-width:92vw;text-align:center;font-size:clamp(.9rem,2.4vw,1rem);pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-20px;z-index:300;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(108vh) rotate(680deg)}}
+
+@keyframes wiggle{25%{transform:translate(-50%,-50%) rotate(-6deg)}75%{transform:translate(-50%,-50%) rotate(6deg)}}
+.tnode.t-wig{animation:wiggle .4s}
+
+@media (max-width:640px){
+  .counter{padding:3px 10px}
+  .obj{padding:12px 14px}
+  .fin{justify-content:center}
+  footer .btn.small{padding:8px 10px;font-size:.82rem}
+  .dot{width:10px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px;text-align:center;font-weight:700">Aktifkan JavaScript untuk menggunakan slide ini.</p></noscript>
+<div id="app">
+<header class="top">
+  <div class="brand">🔢 Matematika Seru — Kelas 6 SD</div>
+  <div class="counter"><span id="curNo">1</span> / <span id="totNo">12</span></div>
+  <div class="pbar"><div id="pfill"></div></div>
+</header>
+<main id="main">
+
+<!-- ============ SLIDE 1: COVER ============ -->
+<section class="slide s-cover" data-title="Cover">
+  <div class="wrap cover">
+    <span class="bubble" style="--x:4%;--t:6%;--fs:2.4rem;--s:4s;--d:0s">2</span>
+    <span class="bubble" style="--x:88%;--t:10%;--fs:2rem;--s:5s;--d:.6s">3</span>
+    <span class="bubble" style="--x:12%;--t:70%;--fs:2.8rem;--s:4.6s;--d:1.1s">5</span>
+    <span class="bubble" style="--x:80%;--t:66%;--fs:2.2rem;--s:5.4s;--d:.3s">7</span>
+    <span class="bubble" style="--x:45%;--t:2%;--fs:1.8rem;--s:4.2s;--d:.9s">11</span>
+    <span class="bubble" style="--x:94%;--t:40%;--fs:1.7rem;--s:4.8s;--d:1.4s">13</span>
+    <span class="bubble" style="--x:2%;--t:38%;--fs:1.6rem;--s:5.1s;--d:.2s">17</span>
+    <span class="bubble" style="--x:60%;--t:80%;--fs:1.9rem;--s:4.4s;--d:.7s">19</span>
+    <span class="bubble" style="--x:30%;--t:86%;--fs:1.6rem;--s:5.6s;--d:1s">23</span>
+    <div class="badge">📐 MATEMATIKA • KELAS 6 SD</div>
+    <h1 class="grad">Bilangan Prima<br>&amp; Faktorisasi Prima</h1>
+    <p class="sub">Faktor Prima 🌳 Pohon Faktor 🌳 Bentuk Perkalian &amp; Pangkat</p>
+    <button class="btn big" data-go="1">Mulai Petualangan 🚀</button>
+    <p class="hint">💡 Klik tombolnya, atau tekan tombol ➡️ (panah kanan) pada keyboard</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2: APERSEPSI ============ -->
+<section class="slide" data-title="Apersepsi">
+  <div class="wrap">
+    <span class="kicker">SLIDE 2 • APERSEPSI</span>
+    <h2 class="stitle">Ayo Ingat Kembali! 🧠</h2>
+    <p class="subtitle">Materi lama: <b>Faktor</b> — nanti kita pakai untuk belajar bilangan prima</p>
+    <div class="story card">🍬 <b>Cerita:</b> Dina punya <b>12 permen</b>. Ia ingin membagikan permen itu <b>rata</b> ke sekelompok teman, tanpa sisa dan tanpa dipotong.
+      Kelompok berapa saja yang membuat permen habis terbagi rata? Jumlah teman yang mungkin itulah <b>faktor</b> dari 12!<br>
+      👇 <b>Klik setiap kartu</b> untuk melihat semua faktornya!</div>
+    <div class="fgrid">
+      <button class="fcard" type="button"><span class="inner">
+        <span class="face front">6<small>klik aku! 👆</small></span>
+        <span class="face back">Faktor 6:<br><b>1, 2, 3, 6</b><br>(4 faktor)</span>
+      </span></button>
+      <button class="fcard" type="button"><span class="inner">
+        <span class="face front">12<small>klik aku! 👆</small></span>
+        <span class="face back">Faktor 12:<br><b>1, 2, 3, 4, 6, 12</b><br>(6 faktor)</span>
+      </span></button>
+      <button class="fcard" type="button"><span class="inner">
+        <span class="face front">7<small>klik aku! 👆</small></span>
+        <span class="face back">Faktor 7:<br><b>1, 7</b><br>(hanya 2 faktor! 😲)</span>
+      </span></button>
+      <button class="fcard" type="button"><span class="inner">
+        <span class="face front">15<small>klik aku! 👆</small></span>
+        <span class="face back">Faktor 15:<br><b>1, 3, 5, 15</b><br>(4 faktor)</span>
+      </span></button>
+    </div>
+    <div class="teaser">🤔 <b>Perhatikan:</b> 7 hanya punya <b>2 faktor</b>, yaitu 1 dan 7. Bilangan seperti ini punya nama spesial… misterinya kita bongkar hari ini! 🔍</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3: TUJUAN PEMBELAJARAN ============ -->
+<section class="slide" data-title="Tujuan Pembelajaran">
+  <div class="wrap">
+    <span class="kicker">SLIDE 3 • TUJUAN PEMBELAJARAN</span>
+    <h2 class="stitle">Tujuan Pembelajaran 🎯</h2>
+    <p class="subtitle">Setelah belajar hari ini, kalian akan bisa…</p>
+    <div class="objlist">
+      <div class="obj"><span class="oicon">📖</span><span><b>Menjelaskan pengertian bilangan prima</b> dan menentukan bilangan prima antara 1 sampai 50.</span></div>
+      <div class="obj"><span class="oicon">🧩</span><span><b>Menentukan faktor prima</b> dari suatu bilangan.</span></div>
+      <div class="obj"><span class="oicon">🌳</span><span><b>Menentukan faktorisasi prima</b> sebuah bilangan dengan <b>pohon faktor</b>, lalu menuliskannya dalam <b>bentuk perkalian</b> dan <b>bentuk pangkat</b>.</span></div>
+    </div>
+    <div class="teaser">⭐ Hari ini kita belajar sambil <b>bermain detektif angka</b> dan <b>membuka kado</b>! Siap? Yuk!</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4: DEFINISI BILANGAN PRIMA ============ -->
+<section class="slide" data-title="Definisi Bilangan Prima">
+  <div class="wrap">
+    <span class="kicker">SLIDE 4 • MATERI</span>
+    <h2 class="stitle">Apa Itu Bilangan Prima? 📖</h2>
+    <div class="defbox">🎯 <b>Bilangan prima</b> adalah bilangan asli yang <b>lebih besar dari 1</b> dan hanya memiliki <b>dua faktor</b>, yaitu <b>1</b> dan <b>bilangan itu sendiri</b>.</div>
+    <div class="exgrid">
+      <div class="ex"><div class="exnum">7</div><p>7 = 1 × 7<br>Hanya <b>2 faktor</b></p><span class="tag ok">PRIMA ✅</span></div>
+      <div class="ex"><div class="exnum">9</div><p>9 = 1 × 9 = 3 × 3<br>Ada <b>3 faktor</b></p><span class="tag no">Bukan prima ❌</span></div>
+      <div class="ex"><div class="exnum">1</div><p>1 = 1 × 1<br>Hanya <b>1 faktor</b></p><span class="tag no">Bukan prima ❌</span></div>
+      <div class="ex"><div class="exnum">2</div><p>2 = 1 × 2<br>Hanya <b>2 faktor</b></p><span class="tag ok">Prima genap ✨</span></div>
+    </div>
+    <div class="primrow"><span class="plabel">Bilangan prima pertama:</span>
+      <span class="pcard">2</span><span class="pcard">3</span><span class="pcard">5</span><span class="pcard">7</span><span class="pcard">11</span><span class="pcard">13</span>
+    </div>
+    <div class="note">💡 <b>Ingat:</b> angka <b>1 BUKAN prima</b> (faktornya cuma satu), dan <b>2</b> adalah <b>satu-satunya</b> bilangan prima genap!</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: GAME KARTU 1-50 ============ -->
+<section class="slide" data-title="Game Detektif Prima 1–50">
+  <div class="wrap">
+    <span class="kicker">SLIDE 5 • AYO BERMAIN</span>
+    <h2 class="stitle">🕵️ Detektif Bilangan Prima!</h2>
+    <p class="subtitle">Klik <b>semua kartu</b> yang menurutmu berisi <b>bilangan prima</b> (1–50). Sudah yakin? Tekan <b>Periksa!</b></p>
+    <div class="numgrid" id="numgrid"></div>
+    <div class="btnrow">
+      <button class="btn green" id="checkBtn" type="button">✅ Periksa Jawaban</button>
+      <button class="btn ghost" id="resetBtn" type="button">🔁 Coba Lagi</button>
+      <button class="btn orange" id="keyBtn" type="button">🔑 Tampilkan Kunci</button>
+    </div>
+    <div class="gstatus" id="selCount">Terpilih: 0 kartu</div>
+    <div class="card" id="gameFb" style="max-width:720px;margin:8px auto;text-align:center;font-size:clamp(.95rem,2.4vw,1.1rem);line-height:1.7"></div>
+    <div class="legend" id="legend" hidden>
+      <span><span class="dotc" style="background:var(--green)"></span> Prima &amp; kamu pilih ✓</span>
+      <span><span class="dotc" style="background:var(--red)"></span> Salah pilih (bukan prima)</span>
+      <span><span class="dotc" style="background:#fff3bf;outline:2px dashed var(--orange)"></span> Prima yang terlewat</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6: FAKTOR PRIMA ============ -->
+<section class="slide" data-title="Materi Faktor Prima">
+  <div class="wrap">
+    <span class="kicker">SLIDE 6 • MATERI</span>
+    <h2 class="stitle">Faktor Prima 🔍</h2>
+    <div class="defbox">🔍 <b>Faktor prima</b> dari suatu bilangan adalah <b>faktor</b> (bilangan yang habis membaginya) yang <b>merupakan bilangan prima</b>.</div>
+    <p class="subtitle">Klik salah satu bilangan untuk melihat faktor &amp; faktor primanya 👇</p>
+    <div class="chips" id="fpChips">
+      <button class="chip on" data-n="12" type="button">12</button>
+      <button class="chip" data-n="18" type="button">18</button>
+      <button class="chip" data-n="24" type="button">24</button>
+      <button class="chip" data-n="30" type="button">30</button>
+    </div>
+    <div class="card" style="max-width:780px;margin:16px auto">
+      <div class="fpline" id="fpFactors"></div>
+      <p class="fpres" id="fpResult"></p>
+    </div>
+    <div class="teaser">🚀 Faktor prima inilah <b>bahan bangunan</b> untuk membuat <b>faktorisasi prima</b> di halaman berikutnya!</div>
+  </div>
+</section>
+<!-- ============ SLIDE 7: POHON FAKTOR (CARA / DEMO) ============ -->
+<section class="slide" data-title="Cara Pohon Faktor (Demo)">
+  <div class="wrap">
+    <span class="kicker">SLIDE 7 • MATERI</span>
+    <h2 class="stitle">Cara Menentukan Faktorisasi Prima 🌳</h2>
+    <p class="subtitle"><b>Faktorisasi prima</b> = menuliskan sebuah bilangan sebagai <b>perkalian faktor-faktor primanya</b></p>
+    <ol class="steps">
+      <li><span class="snum">1</span><span><b>Tulis bilangan</b> di puncak pohon. 🌱</span></li>
+      <li><span class="snum">2</span><span><b>Pecah</b> menjadi dua bilangan yang jika dikalikan hasilnya sama dengan bilangan itu. ✂️</span></li>
+      <li><span class="snum">3</span><span><b>Lanjutkan memecah</b> setiap bulatan yang <b>belum prima</b>. 🔁</span></li>
+      <li><span class="snum">4</span><span><b>Berhenti</b> saat semua ujung cabang berwarna <b style="color:var(--greenD)">hijau</b> (bilangan prima). ✅</span></li>
+    </ol>
+    <div class="chips" id="demoChips">
+      <button class="chip on" data-n="24" type="button">24</button>
+      <button class="chip" data-n="36" type="button">36</button>
+      <button class="chip" data-n="48" type="button">48</button>
+    </div>
+    <div class="treebox" id="dtree"></div>
+    <div class="btnrow">
+      <button class="btn green" id="demoNext" type="button">▶️ Langkah Berikutnya</button>
+      <button class="btn ghost" id="demoReset" type="button">🔁 Ulangi</button>
+    </div>
+    <p class="treestatus" id="demoStep"></p>
+    <div class="demores" id="demoRes" hidden>
+      <span class="dr-chip" id="drMul"></span>
+      <span class="dr-chip alt" id="drPow"></span>
+    </div>
+    <p class="democap">👀 Semua cabang berakhir pada bilangan prima (hijau). Itulah <b>faktorisasi prima</b> — bentuk perkalian dan bentuk pangkatnya!</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8: POHON FAKTOR INTERAKTIF (TUTOR + SISWA) ============ -->
+<section class="slide" data-title="Latihan Pohon Faktor Interaktif">
+  <div class="wrap">
+    <span class="kicker">SLIDE 8 • AYO BERLATIH</span>
+    <h2 class="stitle">🌳 Pohon Faktor Interaktif</h2>
+    <div class="rolebox">
+      <span class="rb">👩‍🏫 <b>Tutor:</b> pilih bilangan untuk siswa</span>
+      <span class="rb">👦 <b>Siswa:</b> klik bulatan biru lalu tulis 2 faktornya</span>
+    </div>
+    <div class="tutorbox">
+      <span class="tlabel">👩‍🏫 TUTOR: PILIH BILANGAN AWAL</span>
+      <div class="chips" id="numChips">
+        <button class="chip" data-n="12" type="button">12</button>
+        <button class="chip" data-n="16" type="button">16</button>
+        <button class="chip" data-n="18" type="button">18</button>
+        <button class="chip on" data-n="24" type="button">24</button>
+        <button class="chip" data-n="30" type="button">30</button>
+        <button class="chip" data-n="36" type="button">36</button>
+        <button class="chip" data-n="48" type="button">48</button>
+        <button class="chip" data-n="60" type="button">60</button>
+      </div>
+      <div class="fin">
+        <span style="font-weight:700">atau ketik (4–999):</span>
+        <input class="numinput" id="numInput" type="number" min="4" max="999" inputmode="numeric" placeholder="mis. 36">
+        <button class="btn small" id="numGo" type="button">Mulai 🌱</button>
+      </div>
+    </div>
+    <p class="treestatus" id="treeStatus"></p>
+    <div class="treebox" id="ptree"></div>
+    <div class="teditor" id="teditor" hidden>
+      <div class="tinfo">✂️ Pecah <b id="teVal">24</b> menjadi dua faktor:</div>
+      <div class="row">
+        <input id="teA" type="number" min="2" inputmode="numeric" placeholder="?">
+        <span class="tx">×</span>
+        <input id="teB" type="number" min="2" inputmode="numeric" placeholder="?">
+        <span class="tprev" id="tePrev"></span>
+      </div>
+      <div class="row">
+        <button class="btn green small" id="teGo" type="button">Pecah! ✂️</button>
+        <button class="btn ghost small" id="teCancel" type="button">Batal</button>
+      </div>
+      <div class="fb" id="teMsg"></div>
+    </div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn ghost small" id="treeRestart" type="button">🔁 Ulangi Pohon Ini</button>
+    </div>
+    <div class="forms" id="formsWrap">
+      <div class="locknote" id="lockNote">🔒 Selesaikan pohon faktornya dulu (pecah semua bulatan biru sampai hijau) untuk membuka misi ini!</div>
+      <div id="formsInner" hidden>
+        <div class="leavesrow" id="leavesRow"></div>
+        <div class="frow">
+          <label>✍️ MISI 1 — Bentuk perkalian faktorisasi prima:</label>
+          <div class="fin">
+            <input class="finput" id="fMul" type="text" inputmode="numeric" autocomplete="off" placeholder="contoh: 2 × 2 × 3">
+            <span class="hbtns">
+              <button class="kb" data-for="fMul" data-ins=" × " type="button">×</button>
+              <button class="kb" data-for="fMul" data-ins="²" type="button">²</button>
+              <button class="kb" data-for="fMul" data-ins="³" type="button">³</button>
+              <button class="kb" data-for="fMul" data-act="del" type="button">⌫</button>
+            </span>
+            <button class="btn small" id="fMulBtn" type="button">Periksa ✔</button>
+          </div>
+          <div class="fb" id="fMulFb"></div>
+        </div>
+        <div class="frow">
+          <label>✍️ MISI 2 — Bentuk pangkat faktorisasi prima:</label>
+          <div class="fin">
+            <input class="finput" id="fPow" type="text" inputmode="numeric" autocomplete="off" placeholder="contoh: 2³ × 3">
+            <span class="hbtns">
+              <button class="kb" data-for="fPow" data-ins=" × " type="button">×</button>
+              <button class="kb" data-for="fPow" data-ins="²" type="button">²</button>
+              <button class="kb" data-for="fPow" data-ins="³" type="button">³</button>
+              <button class="kb" data-for="fPow" data-ins="⁴" type="button">⁴</button>
+              <button class="kb" data-for="fPow" data-ins="⁵" type="button">⁵</button>
+              <button class="kb" data-for="fPow" data-act="del" type="button">⌫</button>
+            </span>
+            <button class="btn small" id="fPowBtn" type="button">Periksa ✔</button>
+          </div>
+          <div class="fb" id="fPowFb"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn orange small" id="showAns" type="button">🔑 Lihat Jawaban</button>
+        </div>
+        <p class="ansline" id="ansTxt"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9: EXIT TICKET KADO ============ -->
+<section class="slide" data-title="Exit Ticket: Kado">
+  <div class="wrap">
+    <span class="kicker">SLIDE 9 • EXIT TICKET</span>
+    <h2 class="stitle">🎟️ Exit Ticket: Buka Kadonya! 🎁</h2>
+    <div class="teaser">📜 <b>Aturan main:</b> pilih <b>SATU kado</b>, lalu jawab soal faktorisasi prima di dalamnya. Kalau jawabanmu <b>salah</b>, kamu harus <b>memilih kado lain</b>! Kado terbuka jika jawabanmu benar. 😄</div>
+    <div class="giftrow" id="giftRow"></div>
+    <p class="treestatus" id="giftStatus"></p>
+    <div class="card giftq" id="giftPanel" hidden>
+      <h3 id="gTitle">🎁 Kado 1</h3>
+      <p class="gq" id="gQ"></p>
+      <div class="fin">
+        <input class="finput" id="gInput" type="text" inputmode="numeric" autocomplete="off" placeholder="tulis faktorisasi primanya…">
+        <span class="hbtns">
+          <button class="kb" data-for="gInput" data-ins=" × " type="button">×</button>
+          <button class="kb" data-for="gInput" data-ins="²" type="button">²</button>
+          <button class="kb" data-for="gInput" data-ins="³" type="button">³</button>
+          <button class="kb" data-for="gInput" data-ins="⁴" type="button">⁴</button>
+          <button class="kb" data-for="gInput" data-ins="⁵" type="button">⁵</button>
+          <button class="kb" data-for="gInput" data-act="del" type="button">⌫</button>
+        </span>
+      </div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn green" id="gCheck" type="button">Periksa Jawaban ✔</button>
+        <button class="btn orange small" id="gHint" type="button">💡 Petunjuk</button>
+        <button class="btn ghost small" id="gClose" type="button">Tutup</button>
+      </div>
+      <div class="fb" id="gFb"></div>
+    </div>
+    <div class="note" id="giftAll" hidden>🏆 <b>LUAR BIASA!</b> Semua kado terbuka — kamu Juara Faktorisasi Prima! 🎉</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10: KESIMPULAN ============ -->
+<section class="slide" data-title="Kesimpulan">
+  <div class="wrap">
+    <span class="kicker">SLIDE 10 • KESIMPULAN</span>
+    <h2 class="stitle">Kesimpulan 📝</h2>
+    <p class="subtitle">Hari ini kita sudah belajar…</p>
+    <div class="sumgrid">
+      <div class="sum"><div class="semoji">🔢</div><h3>Bilangan Prima</h3><p>Bilangan asli <b>&gt; 1</b> yang hanya punya <b>2 faktor</b>: 1 dan dirinya sendiri. Contoh: 2, 3, 5, 7, 11, 13, … Angka <b>1 bukan prima</b>, dan <b>2</b> adalah prima genap satu-satunya.</p></div>
+      <div class="sum"><div class="semoji">🧩</div><h3>Faktor Prima</h3><p>Faktor dari suatu bilangan yang <b>berupa bilangan prima</b>. Contoh: faktor 12 adalah 1, 2, 3, 4, 6, 12 — faktor primanya <b>2 dan 3</b>.</p></div>
+      <div class="sum"><div class="semoji">🌳</div><h3>Pohon Faktor</h3><p>Cara mudah menentukan faktorisasi prima: pecah bilangan menjadi dua faktor, <b>terus pecah</b> sampai semua ujung cabang berupa <b>bilangan prima</b>.</p></div>
+      <div class="sum"><div class="semoji">✨</div><h3>Faktorisasi Prima</h3><p>Penulisan bilangan sebagai perkalian faktor prima, bentuknya <b>selalu sama (unik)</b>: bentuk perkalian <b>2 × 2 × 3</b> sama dengan bentuk pangkat <b>2² × 3</b>.</p></div>
+    </div>
+    <div class="note">🗣️ Tutup bukumu sejenak… bisakah kamu menjelaskan ke temanmu: <b>mengapa 15 bukan prima, tapi 15 = 3 × 5 adalah faktorisasi prima?</b> 😃</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11: REFLEKSI ============ -->
+<section class="slide" data-title="Refleksi">
+  <div class="wrap">
+    <span class="kicker">SLIDE 11 • REFLEKSI</span>
+    <h2 class="stitle">Refleksi Diri 🪞</h2>
+    <p class="subtitle">1️⃣ Bagaimana perasaanmu setelah belajar hari ini?</p>
+    <div class="moodrow" id="moodRow">
+      <button class="mood" data-m="0" type="button">😫</button>
+      <button class="mood" data-m="1" type="button">😕</button>
+      <button class="mood" data-m="2" type="button">🙂</button>
+      <button class="mood" data-m="3" type="button">🤩</button>
+    </div>
+    <p class="moodmsg" id="moodMsg"></p>
+    <p class="subtitle">2️⃣ Centang yang sudah kamu kuasai:</p>
+    <div class="checklist">
+      <label><input type="checkbox"> Saya bisa menjelaskan <b>bilangan prima</b></label>
+      <label><input type="checkbox"> Saya bisa menemukan <b>faktor prima</b> suatu bilangan</label>
+      <label><input type="checkbox"> Saya bisa membuat <b>pohon faktor</b></label>
+      <label><input type="checkbox"> Saya bisa menulis <b>bentuk perkalian &amp; bentuk pangkat</b></label>
+    </div>
+    <p class="subtitle">3️⃣ Apa yang masih ingin kamu tanyakan?</p>
+    <textarea class="refltext" id="reflText" placeholder="Tulis pertanyaanmu di sini… (misal: Kalau bilangannya besar sekali, apakah pohon faktornya juga besar?)"></textarea>
+    <div class="btnrow"><button class="btn" id="reflSend" type="button">📩 Kirim Refleksi</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12: THANK YOU ============ -->
+<section class="slide s-thanks" data-title="Thank You">
+  <div class="wrap thanks">
+    <span class="bubble" style="--x:6%;--t:12%;--fs:2.2rem;--s:4s;--d:0s">2</span>
+    <span class="bubble" style="--x:86%;--t:16%;--fs:2rem;--s:5s;--d:.5s">3</span>
+    <span class="bubble" style="--x:10%;--t:72%;--fs:2.4rem;--s:4.6s;--d:.9s">5</span>
+    <span class="bubble" style="--x:82%;--t:70%;--fs:1.9rem;--s:5.3s;--d:.2s">7</span>
+    <span class="bubble" style="--x:48%;--t:4%;--fs:1.7rem;--s:4.3s;--d:1s">11</span>
+    <div class="bigemoji">🌟🎉🌟</div>
+    <h1 class="grad">Thank You for Today!</h1>
+    <p class="sub">Kamu luar biasa! Kamu kini bisa mengenali bilangan prima, faktor prima,<br>dan membuat pohon faktor sendiri. 🌳✨</p>
+    <button class="btn big" data-reload="1">🔁 Pelajari Lagi dari Awal</button>
+    <p class="hint" style="margin-top:18px;color:var(--muted);font-weight:600">Sampai jumpa di petualangan matematika berikutnya! 👋</p>
+  </div>
+</section>
+
+</main>
+<footer class="nav">
+  <button class="btn small ghost" id="prevBtn" type="button">◀ Sebelumnya</button>
+  <div id="dots"></div>
+  <button class="btn small" id="nextBtn" type="button">Berikutnya ▶</button>
+</footer>
+<div id="toast" role="status"></div>
+</div>
+
+<script>
+'use strict';
+/* ===================== HELPER ===================== */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const PRIMES50=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++){if(n%d===0)return false}return true};
+const smPrime=n=>{for(let d=2;d<=n;d++){if(n%d===0)return d}return n};
+function factorize(n){const m=new Map();let d=2,x=n;while(d*d<=x){while(x%d===0){m.set(d,(m.get(d)||0)+1);x/=d}d++}if(x>1)m.set(x,(m.get(x)||0)+1);return m}
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+function fmtMap(m){return Array.from(m.keys()).sort((a,b)=>a-b).map(b=>m.get(b)>1?b+sup(m.get(b)):String(b)).join(' × ')}
+function listFromMap(m){const out=[];Array.from(m.keys()).sort((a,b)=>a-b).forEach(b=>{for(let i=0;i<m.get(b);i++)out.push(b)});return out.join(' × ')}
+function mapsEqual(a,b){if(a.size!==b.size)return false;for(const[k,v]of a){if(b.get(k)!==v)return false}return true}
+function parseFaktor(str){
+  if(!str)return null;let s=String(str).trim();let hasExp=false;
+  s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>{hasExp=true;return '^'+Array.from(m).map(c=>String(SUPD.indexOf(c))).join('')});
+  s=s.replace(/\bdan\b/gi,'*').replace(/[×xX*·∙,]/g,'*').replace(/\s+/g,'');
+  if(s.includes('^'))hasExp=true;
+  if(!s)return null;
+  const map=new Map();
+  for(const t of s.split('*').filter(Boolean)){
+    const m=t.match(/^(\d+)(?:\^(\d+))?$/);
+    if(!m)return null;
+    const b=+m[1],e=m[2]?+m[2]:1;
+    if(b<1||e<1)return null;
+    map.set(b,(map.get(b)||0)+e);
+  }
+  return{map:map,hasExp:hasExp};
+}
+let toastTimer=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+function confetti(n){const colors=['#6c5ce7','#fd79a8','#00b894','#fdcb6e','#0984e3','#e17055'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';const s=6+Math.random()*8;c.style.width=s+'px';c.style.height=(s+4)+'px';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDuration=(2+Math.random()*1.8)+'s';c.style.animationDelay=(Math.random()*0.5)+'s';if(Math.random()<.4)c.style.borderRadius='50%';document.body.appendChild(c);c.addEventListener('animationend',()=>c.remove())}}
+function wiggle(el){el.classList.remove('t-wig');void el.offsetWidth;el.classList.add('t-wig')}
+function insInp(el,str){
+  const st=el.selectionStart===null?el.value.length:el.selectionStart;
+  const en=el.selectionEnd===null?el.value.length:el.selectionEnd;
+  el.value=el.value.slice(0,st)+str+el.value.slice(en);
+  const p=st+str.length;el.focus();el.setSelectionRange(p,p);
+}
+$$('.kb').forEach(b=>b.addEventListener('click',()=>{
+  const inp=document.getElementById(b.dataset.for);
+  if(!inp)return;
+  if(b.dataset.act==='del'){const st=inp.selectionStart===null?inp.value.length:inp.selectionStart;if(inp.value&&st>0){inp.value=inp.value.slice(0,st-1)+inp.value.slice(inp.selectionEnd)}inp.focus();return}
+  insInp(inp,b.dataset.ins);
+}));
+
+/* ===================== NAVIGASI SLIDE ===================== */
+const slides=$$('.slide');
+const dotsBox=$('#dots');
+slides.forEach((s,i)=>{
+  const d=document.createElement('button');
+  d.type='button';d.className='dot';d.title=(i+1)+'. '+(s.dataset.title||'');
+  d.setAttribute('aria-label','Slide '+(i+1)+': '+(s.dataset.title||''));
+  d.addEventListener('click',()=>go(i));
+  dotsBox.appendChild(d);
+});
+const dots=Array.from(dotsBox.children);
+$('#totNo').textContent=slides.length;
+let cur=0;
+function go(i){
+  if(i<0||i>=slides.length||i===cur&&slides[i].classList.contains('active'))return;
+  slides[cur].classList.remove('active');
+  cur=i;
+  const s=slides[cur];
+  s.classList.add('active');s.scrollTop=0;
+  dots.forEach((d,k)=>d.classList.toggle('on',k===cur));
+  $('#curNo').textContent=cur+1;
+  $('#pfill').style.width=(cur/(slides.length-1)*100)+'%';
+  $('#prevBtn').disabled=cur===0;
+  $('#nextBtn').disabled=cur===slides.length-1;
+  requestAnimationFrame(()=>{if(window.dtree)dtree.render();if(window.ptree)ptree.render()});
+}
+$('#prevBtn').addEventListener('click',()=>go(cur-1));
+$('#nextBtn').addEventListener('click',()=>go(cur+1));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+$$('[data-reload]').forEach(b=>b.addEventListener('click',()=>location.reload()));
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+let tX=0;
+$('#main').addEventListener('touchstart',e=>{const tag=e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA')return;tX=e.touches[0].clientX},{passive:true});
+$('#main').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tX;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1))},{passive:true});
+
+/* ===================== APERSEPSI: KARTU FLIP ===================== */
+$$('.fcard').forEach(c=>c.addEventListener('click',()=>{
+  c.classList.toggle('flip');
+  const back=c.querySelector('.back');
+  back.style.color=c.classList.contains('flip')?'#2d3142':'';
+}));
+
+/* ===================== SLIDE 6: FAKTOR PRIMA ===================== */
+function getFactors(n){const r=[];for(let i=1;i<=n;i++){if(n%i===0)r.push(i)}return r}
+function joinIndo(arr){
+  if(arr.length===1)return String(arr[0]);
+  if(arr.length===2)return arr[0]+' dan '+arr[1];
+  return arr.slice(0,-1).join(', ')+', dan '+arr[arr.length-1];
+}
+function fpShow(n){
+  const box=$('#fpFactors');
+  box.innerHTML='';
+  const fs=getFactors(n);
+  fs.forEach(f=>{
+    const sp=document.createElement('span');
+    sp.className='fs'+(isPrime(f)?' p':'');
+    sp.textContent=f;
+    box.appendChild(sp);
+  });
+  const pr=fs.filter(isPrime);
+  $('#fpResult').innerHTML='Faktor dari <b>'+n+'</b> ada <b>'+fs.length+'</b> buah.<br>Faktor <b>prima</b>-nya adalah <b style="color:var(--greenD)">'+joinIndo(pr)+'</b> ⭐';
+}
+$$('#fpChips .chip').forEach(c=>c.addEventListener('click',()=>{
+  $$('#fpChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+  fpShow(+c.dataset.n);
+}));
+fpShow(12);
+
+/* ===================== SLIDE 5: GAME KARTU 1-50 ===================== */
+const numGrid=$('#numgrid');
+let gameChecked=false,gameKey=false;
+for(let v=1;v<=50;v++){
+  const c=document.createElement('button');
+  c.type='button';
+  c.className='ncard'+(isPrime(v)?' prime':'');
+  c.dataset.v=v;c.textContent=v;
+  c.addEventListener('click',()=>{
+    if(gameKey){toast('Kunci sedang tampil — matikan dulu ya 😉');return}
+    if(gameChecked){toast('Sudah diperiksa! Tekan "Coba Lagi" untuk bermain lagi 🔁');return}
+    c.classList.toggle('sel');
+    $('#selCount').textContent='Terpilih: '+numGrid.querySelectorAll('.sel').length+' kartu';
+  });
+  numGrid.appendChild(c);
+}
+$('#checkBtn').addEventListener('click',()=>{
+  if(gameKey){toast('Matikan kunci dulu sebelum memeriksa 😉');return}
+  if(gameChecked){toast('Kartu sudah diperiksa. Tekan "Coba Lagi" ya!');return}
+  let ok=0,bad=0,miss=0;
+  $$('#numgrid .ncard').forEach(c=>{
+    const v=+c.dataset.v,p=isPrime(v),sel=c.classList.contains('sel');
+    c.classList.remove('sel');
+    if(sel&&p){c.classList.add('ok');ok++}
+    else if(sel&&!p){c.classList.add('nope');bad++}
+    else if(!sel&&p){c.classList.add('miss');miss++}
+  });
+  gameChecked=true;
+  let msg='✅ Prima yang kamu pilih: <b>'+ok+'</b> &nbsp;•&nbsp; ❌ Salah pilih: <b>'+bad+'</b> &nbsp;•&nbsp; ⚠️ Prima terlewat: <b>'+miss+'</b><br>';
+  if(ok===PRIMES50.length&&bad===0&&miss===0){msg+='🏆 <b>SEMPURNA! Kamu Detektif Prima Sejati!</b> 🎉';confetti(140)}
+  else if(bad>0){msg+='🤔 Ingat: <b>1 bukan prima</b>! Prima hanya habis dibagi 1 dan dirinya sendiri.'}
+  else if(miss>0){msg+='👀 Masih ada prima yang terlewat — bilangan seperti 2, 3, 5, 7… periksa lagi!'}
+  else{msg+='💪 Bagus! Coba lagi sampai SEMPURNA!'}
+  $('#gameFb').innerHTML=msg;
+  $('#legend').hidden=false;
+});
+$('#resetBtn').addEventListener('click',()=>{
+  gameChecked=false;
+  $$('#numgrid .ncard').forEach(c=>c.classList.remove('ok','nope','miss','sel'));
+  $('#gameFb').innerHTML='';
+  $('#legend').hidden=true;
+  $('#selCount').textContent='Terpilih: 0 kartu';
+});
+$('#keyBtn').addEventListener('click',()=>{
+  gameKey=!gameKey;
+  numGrid.classList.toggle('key',gameKey);
+  $('#keyBtn').textContent=gameKey?'🙈 Sembunyikan Kunci':'🔑 Tampilkan Kunci';
+});
+
+/* ===================== POHON FAKTOR (FACTORY) ===================== */
+function createTree(box,opts){
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.classList.add('treelines');
+  box.appendChild(svg);
+  let root=null,uid=0;
+  const all=new Map();
+  const sizeOf=()=>window.innerWidth<640?48:60;
+  const rowOf=()=>window.innerWidth<640?76:94;
+  function makeNode(val,parent){
+    const nd={id:++uid,val:val,parent:parent,children:[],x:50,el:document.createElement('div')};
+    nd.el.className='tnode';nd.el.textContent=val;
+    nd.el.addEventListener('click',()=>{if(opts&&opts.onNode)opts.onNode(nd)});
+    box.appendChild(nd.el);
+    all.set(nd.id,nd);
+    if(!root)root=nd;
+    return nd;
+  }
+  function depthOf(nd){let d=0;while(nd.parent){nd=nd.parent;d++}return d}
+  function leaves(){const o=[];(function w(n){if(!n.children.length){o.push(n);return}n.children.forEach(w)})(root);return o}
+  function render(){
+    const W=box.clientWidth;
+    if(!W||!root)return;
+    const ls=leaves(),n=Math.max(1,ls.length);
+    ls.forEach((nd,i)=>{nd.x=(i+0.5)/n*100});
+    (function calc(nd){if(!nd.children.length)return;nd.children.forEach(calc);nd.x=(nd.children[0].x+nd.children[nd.children.length-1].x)/2})(root);
+    const row=rowOf(),sz=sizeOf();
+    let maxD=0;
+    all.forEach(nd=>{maxD=Math.max(maxD,depthOf(nd))});
+    const H=(maxD+1)*row+16;
+    box.style.height=H+'px';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    all.forEach(nd=>{
+      const d=depthOf(nd);
+      nd.el.style.left=nd.x+'%';
+      nd.el.style.top=(d*row+row/2+8)+'px';
+      nd.el.style.width=sz+'px';nd.el.style.height=sz+'px';
+      nd.el.style.fontSize=Math.round(sz*0.42)+'px';
+      nd.el.classList.toggle('t-pri',isPrime(nd.val));
+      nd.el.classList.toggle('t-root',!nd.parent);
+    });
+    all.forEach(nd=>{
+      if(!nd.parent)return;
+      const d=depthOf(nd),pd=depthOf(nd.parent);
+      const l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',nd.parent.x/100*W);l.setAttribute('y1',pd*row+row/2+8+sz/2);
+      l.setAttribute('x2',nd.x/100*W);l.setAttribute('y2',d*row+row/2+8-sz/2);
+      l.setAttribute('class','tline');
+      svg.appendChild(l);
+    });
+  }
+  function clear(){
+    all.forEach(nd=>nd.el.remove());
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    all.clear();root=null;uid=0;
+    box.style.height='150px';
+  }
+  function start(v){clear();makeNode(v,null);render()}
+  function split(nd,a,b){nd.children=[makeNode(a,nd),makeNode(b,nd)];nd.el.classList.add('t-split');render()}
+  if(window.ResizeObserver){new ResizeObserver(()=>render()).observe(box)}
+  window.addEventListener('resize',()=>render());
+  return{start:start,split:split,render:render,clear:clear,leaves:leaves,root:()=>root,box:box,
+    isDone:()=>!!root&&leaves().every(x=>isPrime(x.val))};
+}
+
+/* ===================== SLIDE 7: DEMO POHON FAKTOR ===================== */
+const demoDict={
+  24:{24:[2,12],12:[3,4],4:[2,2]},
+  36:{36:[2,18],18:[2,9],9:[3,3]},
+  48:{48:[2,24],24:[2,12],12:[3,4],4:[2,2]}
+};
+const dtree=createTree($('#dtree'),{onNode:function(nd){
+  if(isPrime(nd.val)){wiggle(nd.el)}
+  else{toast('Tekan tombol "Langkah Berikutnya" ya! 😊')}
+}});
+window.dtree=dtree;
+let dNum=24,dQ=[],dTotal=0,dK=0;
+function demoLabel(){
+  $('#demoStep').textContent=dK===0?('Pohon untuk '+dNum+' siap! Tekan tombol ▶ untuk memecah langkah demi langkah.'):('Langkah '+dK+' dari '+dTotal);
+}
+function showDemoRes(){
+  const m=factorize(dNum);
+  $('#drMul').textContent=dNum+' = '+listFromMap(m);
+  $('#drPow').textContent='= '+fmtMap(m);
+  $('#demoRes').hidden=false;
+}
+function demoStart(n){
+  dNum=n;dQ=[];dK=0;
+  dtree.start(n);
+  dQ=[dtree.root()];
+  dTotal=Object.keys(demoDict[n]||{}).length||1;
+  $('#demoRes').hidden=true;
+  $('#demoNext').disabled=false;
+  demoLabel();
+}
+$('#demoNext').addEventListener('click',()=>{
+  const nd=dQ.find(x=>!x.children.length&&!isPrime(x.val));
+  if(!nd)return;
+  let pair=demoDict[dNum]&&demoDict[dNum][nd.val];
+  if(!pair){const p=smPrime(nd.val);pair=[p,nd.val/p]}
+  dtree.split(nd,pair[0],pair[1]);
+  dQ.push(nd.children[0],nd.children[1]);
+  dK++;demoLabel();
+  if(!dQ.some(x=>!x.children.length&&!isPrime(x.val))){
+    $('#demoNext').disabled=true;
+    showDemoRes();
+  }
+});
+$('#demoReset').addEventListener('click',()=>demoStart(dNum));
+$$('#demoChips .chip').forEach(c=>c.addEventListener('click',()=>{
+  $$('#demoChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+  demoStart(+c.dataset.n);
+}));
+demoStart(24);
+
+/* ===================== SLIDE 8: POHON INTERAKTIF ===================== */
+const ptree=createTree($('#ptree'),{onNode:function(nd){
+  if(nd.children.length){wiggle(nd.el);toast('Bulatan ini sudah dipecah 😊');return}
+  if(isPrime(nd.val)){wiggle(nd.el);toast(nd.val+' adalah bilangan PRIMA — tidak dipecah lagi! ✅');return}
+  openEditor(nd);
+}});
+window.ptree=ptree;
+let curN=24,activeNd=null;
+function openEditor(nd){
+  activeNd=nd;
+  $$('#ptree .tnode').forEach(e=>e.classList.remove('t-active'));
+  nd.el.classList.add('t-active');
+  $('#teVal').textContent=nd.val;
+  $('#teA').value='';$('#teB').value='';
+  $('#tePrev').textContent='';$('#teMsg').textContent='';$('#teMsg').className='fb';
+  $('#teditor').hidden=false;
+  $('#teA').focus();
+}
+function closeEditor(){
+  $('#teditor').hidden=true;
+  if(activeNd)activeNd.el.classList.remove('t-active');
+  activeNd=null;
+}
+function tePrevUpdate(){
+  if(!activeNd)return;
+  const a=parseInt($('#teA').value,10),b=parseInt($('#teB').value,10);
+  if(a>0&&b>0){
+    $('#tePrev').textContent=(a*b===activeNd.val)?(a+' × '+b+' = '+activeNd.val+' ✔'):(a+' × '+b+' = '+(a*b)+' ✘');
+  }else{$('#tePrev').textContent=''}
+}
+$('#teA').addEventListener('input',tePrevUpdate);
+$('#teB').addEventListener('input',tePrevUpdate);
+$('#teCancel').addEventListener('click',closeEditor);
+$('#teGo').addEventListener('click',()=>{
+  if(!activeNd)return;
+  const N=activeNd.val,a=parseInt($('#teA').value,10),b=parseInt($('#teB').value,10),msg=$('#teMsg');
+  if(!a||!b){msg.textContent='Isi kedua faktornya dulu ya!';msg.className='fb bad';return}
+  if(a<2||b<2){msg.textContent='Faktor harus lebih dari 1 — angka 1 tidak boleh! 😉';msg.className='fb bad';return}
+  if(a*b!==N){msg.textContent=a+' × '+b+' = '+(a*b)+', bukan '+N+'. Cek lagi ya! 🙂';msg.className='fb bad';return}
+  const nd=activeNd;
+  closeEditor();
+  ptree.split(nd,a,b);
+  if(ptree.isDone())practiceDone();
+  else $('#treeStatus').innerHTML='🌱 Lanjut! Pecah bulatan <b style="color:var(--blue)">biru</b> berikutnya sampai semua menjadi <b style="color:var(--greenD)">hijau</b>.';
+});
+$('#teB').addEventListener('keydown',e=>{if(e.key==='Enter')$('#teGo').click()});
+$('#teA').addEventListener('keydown',e=>{if(e.key==='Enter')$('#teB').focus()});
+function resetForms(){
+  $('#fMul').value='';$('#fPow').value='';
+  $('#fMulFb').textContent='';$('#fMulFb').className='fb';
+  $('#fPowFb').textContent='';$('#fPowFb').className='fb';
+  $('#ansTxt').textContent='';
+  $('#formsInner').hidden=true;
+  $('#lockNote').hidden=false;
+}
+function startTree(n,chipBtn){
+  curN=n;
+  $$('#numChips .chip').forEach(x=>x.classList.remove('on'));
+  if(chipBtn)chipBtn.classList.add('on');
+  ptree.start(n);
+  ptree.box.classList.remove('done');
+  closeEditor();
+  resetForms();
+  $('#treeStatus').innerHTML='🌳 Pohon untuk <b>'+n+'</b> siap! <b style="color:var(--blue)">Siswa:</b> klik bulatan biru untuk memecahnya.';
+}
+$('#numGo').addEventListener('click',()=>{
+  const n=parseInt($('#numInput').value,10);
+  if(!n||n<4||n>999){toast('Isi bilangan komposit dari 4 sampai 999 ya! 🌱');return}
+  if(isPrime(n)){toast(n+' adalah bilangan PRIMA! Pilih bilangan komposit (lebih dari 2 faktor), ya. 🌱');return}
+  startTree(n,null);
+});
+$('#numInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#numGo').click()});
+$$('#numChips .chip').forEach(c=>c.addEventListener('click',()=>startTree(+c.dataset.n,c)));
+$('#treeRestart').addEventListener('click',()=>startTree(curN,null));
+function practiceDone(){
+  ptree.box.classList.add('done');
+  $('#treeStatus').innerHTML='🎉 <b style="color:var(--greenD)">HEBAT!</b> Semua ujung cabang sudah bilangan prima — pohon faktormu selesai!';
+  const m=factorize(curN);
+  const row=$('#leavesRow');
+  row.innerHTML='<span class="llabel">Faktor primamu:</span>';
+  listFromMap(m).split(' × ').forEach(x=>{const s=document.createElement('span');s.className='lc';s.textContent=x;row.appendChild(s)});
+  $('#lockNote').hidden=true;
+  $('#formsInner').hidden=false;
+  $('#treeStatus').scrollIntoView({behavior:'smooth',block:'nearest'});
+  confetti(70);
+  toast('Pohon selesai! Sekarang selesaikan bentuk perkalian & pangkat 💪');
+}
+$('#fMulBtn').addEventListener('click',()=>{
+  const m=factorize(curN),fb=$('#fMulFb'),p=parseFaktor($('#fMul').value);
+  if(!p){fb.textContent='Isi dulu jawabanmu ya 🙂 (contoh: 2 × 2 × 3)';fb.className='fb bad';return}
+  if(p.hasExp){fb.textContent='Itu sudah bentuk pangkat 😊 Untuk bentuk PERKALIAN tulis semua faktor berdampingan: '+listFromMap(m);fb.className='fb info';return}
+  if(mapsEqual(p.map,m)){fb.textContent='✅ TEPAT! '+curN+' = '+listFromMap(m);fb.className='fb good';confetti(40)}
+  else{fb.textContent='❌ Belum tepat. Gunakan semua faktor prima daun pohonmu (urutan bebas)!';fb.className='fb bad'}
+});
+$('#fPowBtn').addEventListener('click',()=>{
+  const m=factorize(curN),fb=$('#fPowFb'),p=parseFaktor($('#fPow').value);
+  const maxExp=Math.max.apply(null,Array.from(m.values()));
+  if(!p){fb.textContent='Isi dulu jawabanmu ya 🙂 (contoh: 2³ × 3)';fb.className='fb bad';return}
+  if(mapsEqual(p.map,m)&&(maxExp===1||p.hasExp)){
+    fb.textContent='✅ MANTAP! '+curN+' = '+fmtMap(m);fb.className='fb good';confetti(40);
+  }else if(mapsEqual(p.map,m)&&!p.hasExp){
+    fb.textContent='Hampir! Itu masih bentuk perkalian. Tulis faktor berulang dengan PANGKAT, contoh: '+fmtMap(m);fb.className='fb info';
+  }else{
+    fb.textContent='❌ Belum tepat. Ingat: pangkat = banyaknya faktor prima yang sama (misal 2 × 2 = 2²)!';fb.className='fb bad';
+  }
+});
+$('#showAns').addEventListener('click',()=>{
+  const m=factorize(curN);
+  $('#ansTxt').textContent='Jawaban: '+curN+' = '+listFromMap(m)+' = '+fmtMap(m);
+});
+$('#fMul').addEventListener('keydown',e=>{if(e.key==='Enter')$('#fMulBtn').click()});
+$('#fPow').addEventListener('keydown',e=>{if(e.key==='Enter')$('#fPowBtn').click()});
+
+/* ===================== SLIDE 9: EXIT TICKET KADO ===================== */
+const gifts=[{n:12},{n:24},{n:36},{n:45},{n:100}];
+const giftColors=['#fd79a8','#6c5ce7','#00b894','#0984e3','#e17055'];
+const solved=new Set(),tried=new Set();
+let activeGift=-1;
+const giftRow=$('#giftRow');
+gifts.forEach((g,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='gift';b.style.setProperty('--gc',giftColors[i]);
+  b.innerHTML='<span class="gemoji">🎁</span><span class="glabel">Kado '+(i+1)+'</span><span class="gbadge"></span>';
+  b.addEventListener('click',()=>openGift(i));
+  giftRow.appendChild(b);
+});
+function giftStatusUpdate(){
+  $('#giftStatus').innerHTML='Terbuka: <b>'+solved.size+' / '+gifts.length+'</b> — jawab dengan benar untuk membuka kado!'+(solved.size>0&&solved.size<gifts.length?' Lanjutkan kado lain untuk latihan ekstra 💪':'');
+  if(solved.size===gifts.length){$('#giftAll').hidden=false;confetti(180)}
+}
+function openGift(i){
+  if(solved.has(i)){toast('Kado ini sudah terbuka ⭐ Pilih kado lain 😉');return}
+  activeGift=i;
+  $$('.gift').forEach((g,k)=>g.classList.toggle('active',k===i));
+  $('#gTitle').textContent='🎁 Kado '+(i+1);
+  $('#gQ').innerHTML='Tentukan faktorisasi prima dari <b style="font-size:1.3em;color:var(--purple)">'+gifts[i].n+'</b>!';
+  $('#gInput').value='';
+  $('#gInput').disabled=false;
+  $('#gFb').textContent='';$('#gFb').className='fb';
+  $('#giftPanel').hidden=false;
+  $('#giftPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('#gInput').focus();
+}
+$('#gCheck').addEventListener('click',()=>{
+  if(activeGift<0)return;
+  const g=gifts[activeGift],el=giftRow.children[activeGift],fb=$('#gFb');
+  const p=parseFaktor($('#gInput').value);
+  if(!p){fb.textContent='Tulis dulu jawabanmu ya 🙂 (contoh: 2² × 3 atau 2 × 2 × 3)';fb.className='fb bad';return}
+  const m=factorize(g.n);
+  if(mapsEqual(p.map,m)){
+    solved.add(activeGift);tried.delete(activeGift);
+    el.classList.add('solved');el.classList.remove('tried');
+    el.querySelector('.gbadge').textContent='⭐';
+    $('#gFb').textContent='🎉 BENAR! '+g.n+' = '+fmtMap(m)+' — kadomu terbuka!';
+    $('#gFb').className='fb good';
+    $('#gInput').disabled=true;
+    confetti(120);
+    giftStatusUpdate();
+  }else{
+    tried.add(activeGift);
+    el.classList.add('tried');
+    el.querySelector('.gbadge').textContent='✗';
+    $('#giftPanel').classList.remove('shake');void $('#giftPanel').offsetWidth;
+    $('#giftPanel').classList.add('shake');
+    fb.textContent='❌ Belum tepat! Sesuai aturan: PILIH KADO LAIN dulu, ya 💪';
+    fb.className='fb bad';
+    $('#gInput').value='';
+    if(tried.size===gifts.length)toast('Semua kado sudah dicoba… Kamu boleh mencoba kado yang tadi salah lagi! 🔁');
+  }
+});
+$('#gInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gCheck').click()});
+$('#gHint').addEventListener('click',()=>{
+  if(activeGift<0)return;
+  const g=gifts[activeGift];
+  const fb=$('#gFb');
+  fb.textContent='💡 Petunjuk: faktor prima terkecil dari '+g.n+' adalah '+smPrime(g.n)+'. Mulai pecah dari situ!';
+  fb.className='fb info';
+});
+$('#gClose').addEventListener('click',()=>{$('#giftPanel').hidden=true;activeGift=-1;$$('.gift').forEach(g=>g.classList.remove('active'))});
+giftStatusUpdate();
+
+/* ===================== SLIDE 11: REFLEKSI ===================== */
+const moodMsgs=[
+  'Terima kasih sudah jujur! Besok kita belajar dengan cara yang lebih menyenangkan, ya! 💙',
+  'Tidak apa-apa! Materi ini akan kita ulangi bareng-bareng sampai paham. 💪',
+  'Keren! Kamu sudah paham sebagian besar materi hari ini. 👍',
+  'Wah, luar biasa! Kamu siap untuk tantangan bilangan prima berikutnya! 🚀'
+];
+$$('#moodRow .mood').forEach(b=>b.addEventListener('click',()=>{
+  $$('#moodRow .mood').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  $('#moodMsg').textContent=moodMsgs[+b.dataset.m];
+}));
+$('#reflSend').addEventListener('click',()=>{
+  if(!$('#moodRow .mood.on')){toast('Pilih emoji perasaanmu dulu ya 🙂');return}
+  const n=$$('.checklist input:checked').length;
+  toast('Terima kasih! Refleksimu sudah tercatat ✨ ('+n+' dari 4 kemampuan tercentang)');
+  confetti(50);
+});
+
+/* ===================== INIT ===================== */
+startTree(24,document.querySelector('#numChips .chip.on'));
+go(0);
+</script>
+</body>
+</html>
